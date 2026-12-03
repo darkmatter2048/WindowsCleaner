@@ -82,8 +82,6 @@ pub fn save_auto_clean_settings(
     app: tauri::AppHandle,
     mut settings: AutoCleanSettings,
 ) -> Result<(), String> {
-    // 保存界面配置时不应重置「上次清理时间」：
-    // Scheduled 模式把空值视为“从未清理”，会在下一次轮询（≤5 分钟）立即执行一次清理。
     if settings.last_clean_time.is_empty() {
         settings.last_clean_time = load_settings(&app).last_clean_time;
     }
