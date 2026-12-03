@@ -80,8 +80,11 @@ pub fn get_auto_clean_settings(app: tauri::AppHandle) -> AutoCleanSettings {
 #[tauri::command]
 pub fn save_auto_clean_settings(
     app: tauri::AppHandle,
-    settings: AutoCleanSettings,
+    mut settings: AutoCleanSettings,
 ) -> Result<(), String> {
+    if settings.last_clean_time.is_empty() {
+        settings.last_clean_time = load_settings(&app).last_clean_time;
+    }
     save_settings(&app, &settings)
 }
 
