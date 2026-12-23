@@ -1,0 +1,265 @@
+{
+  "_meta": { "nativeName": "Türkçe" },
+  "common": {
+    "dismiss": "Kapat"
+  },
+  "disk": {
+    "totalSpace": "C: Sürücüsü Toplam",
+    "freeSpace": "Boş Alan",
+    "usedSpace": "Kullanılan Alan",
+    "unit": "GB",
+    "iconAlt": "Disk"
+  },
+  "buttons": {
+    "quickClean": "Hızlı Temizlik",
+    "customClean": "Özel Temizlik"
+  },
+  "footer": {
+    "settings": "Ayarlar",
+    "about": "Hakkında",
+    "donate": "Bağış"
+  },
+  "support": {
+    "chooseTitle": "Nasıl destek olmak istediğinizi seçin",
+    "free": "Ücretsiz destek ❤️",
+    "direct": "Doğrudan bağış yap",
+    "wechatCode": "WeChat bağış kodu",
+    "cancel": "İptal",
+    "openFailed": "Ücretsiz destek sayfası açılamadı. Lütfen tekrar deneyin.",
+    "donateOpenFailed": "WeChat bağış kodu açılamadı. Lütfen tekrar deneyin."
+  },
+  "titleBar": {
+    "appName": "WindowsCleaner",
+    "minimize": "Simge durumuna küçült",
+    "close": "Kapat"
+  },
+  "clean": {
+    "cleaning": "Temizleniyor...",
+    "freed": "Boşaltılan",
+    "nothing": "Temizlenecek bir şey yok",
+    "failed": "Temizlik başarısız oldu",
+    "ok": "Tamam"
+  },
+  "customClean": {
+    "opening": "Açılıyor...",
+    "openFailed": "Özel temizlik penceresi açılamadı",
+    "placeholder": "Bu özellik geliştirme aşamasında",
+    "windowTitle": "Özel Temizlik",
+    "panelError": "Bu panel gösterilirken bir sorun oluştu.",
+    "nav": {
+      "general": "Genel Temizlik",
+      "scheduled": "Zamanlanmış",
+      "advanced": "Gelişmiş",
+      "softwareMove": "Yazılım Taşıma"
+    },
+    "general": {
+      "title": "Genel Temizlik",
+      "subtitle": "Temizlemek istediğiniz öğeleri seçin.",
+      "selected": "{{count}} öğe seçildi",
+      "selected_one": "{{count}} öğe seçildi",
+      "selected_other": "{{count}} öğe seçildi",
+      "selectAll": "Tümünü Seç",
+      "reset": "Varsayılanlara Dön",
+      "run": "Temizliği Başlat",
+      "errors": "{{count}} öğe hata verdi",
+      "errors_one": "{{count}} öğe hata verdi",
+      "errors_other": "{{count}} öğe hata verdi"
+    },
+    "options": {
+      "prefetch": { "title": "Prefetch Önbelleği", "description": "C:\\Windows\\Prefetch altındaki .pf dosyalarını temizler." },
+      "user_temp": { "title": "Kullanıcı Geçici Dosyaları", "description": "Geçerli kullanıcının TEMP klasörünü temizler." },
+      "windows_temp": { "title": "Windows Geçici Dosyaları", "description": "C:\\Windows\\Temp içeriğini temizler." },
+      "system_logs": { "title": "Sistem Günlükleri", "description": "C:\\Windows\\Logs altındaki dosyaları temizler." },
+      "software_distribution": { "title": "Güncelleme İndirme Önbelleği", "description": "Windows Update indirme önbelleğini temizler." },
+      "browser_cache": { "title": "Tarayıcı Önbelleği", "description": "Chrome ve Edge'in varsayılan önbellek klasörlerini temizler." },
+      "temp_files_c": { "title": "C Sürücüsü Geçici Dosyaları", "description": "C: üzerindeki .tmp ve .cache dosyalarını alt klasörler dahil temizler." },
+      "log_files_c": { "title": "C Sürücüsü Günlük Dosyaları", "description": "C: üzerindeki .log dosyalarını alt klasörler dahil temizler." },
+      "restore_points": { "title": "Geri Yükleme Noktaları", "description": "C: sürücüsündeki geri yükleme noktalarını siler." },
+      "hibernation": { "title": "Hazırda Bekletme Dosyası", "description": "Hazırda bekletmeyi kapatır ve hiberfil.sys dosyasını serbest bırakır." },
+      "delivery_optimization": { "title": "Teslim İyileştirme", "description": "Teslim İyileştirme önbelleğini temizler." },
+      "thumbnails": { "title": "Küçük Resim Önbelleği", "description": "Gezgin'in küçük resim veritabanlarını temizler." },
+      "defender": { "title": "Defender Geçmişi", "description": "Microsoft Defender tarama geçmişini ve önbelleğini temizler." },
+      "inet_cache": { "title": "INetCache", "description": "Geçici İnternet dosyaları önbelleğini temizler." },
+      "wer_reports": { "title": "Hata Raporları", "description": "Windows Hata Bildirimi dosyalarını temizler." },
+      "shader_cache": { "title": "Gölgelendirici Önbelleği", "description": "DirectX ve GPU gölgelendirici önbelleklerini temizler." },
+      "nvidia_debug_logs": { "title": "NVIDIA Hata Ayıklama Günlükleri", "description": "NVIDIA debug.log dosyalarını temizler." },
+      "wps_backups": { "title": "WPS Yedekleri", "description": "WPS yedek klasörlerini ve .bak / .wbk dosyalarını temizler." },
+      "winapp2": { "title": "Yazılım Önbelleği", "description": "Algılanan yazılımların önbellek kurallarını temizler." },
+      "recycle_bin": { "title": "Geri Dönüşüm Kutusu", "description": "C: sürücüsünün Geri Dönüşüm Kutusu'ndaki tüm dosyaları boşaltır." },
+      "msp_files": { "title": "Alt Klasörlerdeki .msp Dosyaları", "description": "Diskteki Windows Installer yama dosyalarını alt klasörler dahil temizler." }
+    }
+  },
+  "settings": {
+    "windowTitle": "Ayarlar",
+    "loading": "Ayarlar yükleniyor...",
+    "language": {
+      "title": "Dil"
+    },
+    "theme": {
+      "title": "Tema",
+      "system": "Sistemi izle",
+      "dark": "Koyu",
+      "light": "Açık"
+    },
+    "autostart": {
+      "title": "Başlangıç",
+      "label": "Windows açıldığında otomatik başlat"
+    },
+    "hideOnStartup": {
+      "label": "Açılışta ana pencereyi gizle (yalnızca tepsi)"
+    },
+    "closeBehavior": {
+      "title": "Kapatma davranışı",
+      "label": "Ana pencerenin kapat düğmesine tıklandığında",
+      "minimizeToTray": "Sistem tepsisine küçült",
+      "exit": "Uygulamadan çık"
+    },
+    "updates": {
+      "title": "Otomatik güncelleme denetimi",
+      "label": "Her açılışta güncellemeleri denetle"
+    }
+  },
+  "autoClean": {
+    "title": "Otomatik Temizlik",
+    "enable": "Otomatik temizliği etkinleştir",
+    "mode": {
+      "title": "Temizlik modu",
+      "scheduled": "Zamanlanmış temizlik",
+      "lowDisk": "Disk alanı azalınca temizlik"
+    },
+    "every": "Her",
+    "days": "günde bir",
+    "scheduleHint": "Süre dolduktan sonra uygulama açıldığında otomatik temizler",
+    "whenFreeBelow": "C sürücüsünde boş alan şunun altına düşünce",
+    "gb": "GB",
+    "lowDiskHint": "Boş disk alanı eşiğin altına düştüğünde otomatik temizler",
+    "cleanList": "Temizlenecek öğeler",
+    "cleanListHint": "Genel Temizlik'te seçilen öğeler",
+    "noOptions": "Hiçbir öğe seçilmedi. Önce Genel Temizlik'e gidip öğeleri işaretleyin.",
+    "save": "Ayarları Kaydet",
+    "saved": "Ayarlar kaydedildi",
+    "autostartDialog": {
+      "title": "Otomatik başlatmayı etkinleştirmeniz önerilir",
+      "content": "Otomatik temizlik için uygulamanın arka planda çalışması gerekir. Zamanlanmış temizliğin zamanında çalışması için otomatik başlatmayı etkinleştirin.",
+      "enable": "Etkinleştir",
+      "cancel": "İptal"
+    }
+  },
+  "softwareMove": {
+    "title": "Yazılım Taşıma",
+    "desc": "Sistem diskinde yer açmak için yüklü uygulama klasörlerini C: sürücüsünden başka bir sürücüye taşıyın.",
+    "targetDrive": "Hedef sürücü",
+    "scanning": "Yüklü uygulamalar ve kurulum klasörleri taranıyor...",
+    "empty": "Taşınabilecek yüklü uygulama bulunamadı.",
+    "appName": "Uygulama",
+    "size": "Boyut",
+    "action": "İşlem",
+    "files": "{{formattedCount}} dosya",
+    "files_one": "{{formattedCount}} dosya",
+    "files_other": "{{formattedCount}} dosya",
+    "driveFree": "{{size}} boş",
+    "move": "Taşı",
+    "undo": "Geri al",
+    "movedTag": "Taşındı",
+    "movedSection": "Taşınan uygulamalar",
+    "moveSuccess": "{{name}} başarıyla taşındı",
+    "moveSuccessWithRecovery": "{{name}} başarıyla taşındı; bir kurtarma kopyası saklandı",
+    "undoSuccess": "{{name}} taşıması geri alındı",
+    "confirmTitle": "Taşımayı Onayla",
+    "confirmContent": "{{name}} uygulamasının tüm kurulum klasörü ({{size}}) C: sürücüsünden {{target}} sürücüsüne taşınacak.\n\nTaşımadan önce uygulamanın tamamen kapalı olduğundan emin olun.",
+    "confirm": "Taşı",
+    "cancel": "İptal",
+    "riskWarning": "⚠ Uyarı: Taşımadan önce hedef uygulamayı kapatın. Çalışan yazılım dosyaları kilitleyebilir ve taşıma başarısız olabilir. Taşıma sırasında elektrik kesilmesi veya zorla kapatma veri bozulmasına yol açabilir. Önce önemli verilerinizi yedekleyin.",
+    "checkingProcesses": "Çalışan işlemler denetleniyor...",
+    "processesRunningTitle": "Çalışan işlemler bulundu",
+    "processesRunningContent": "{{name}} uygulamasının aşağıdaki işlemleri şu anda çalışıyor. Taşımadan önce kapatılmaları gerekir.",
+    "forceCloseWarning": "Zorla kapatma uygulamayı hemen sonlandırır. Kaydedilmemiş veriler kaybolabilir. Kopyalama sırasında kilitli kalan dosyalar atlanır.",
+    "forceCloseAndContinue": "Zorla kapat ve devam et",
+    "moveSuccessWithSkipped": "{{name}} taşındı, ancak {{count}} dosya kilitli olduğu için atlandı",
+    "moveSuccessWithSkipped_one": "{{name}} taşındı, ancak {{count}} dosya kilitli olduğu için atlandı",
+    "moveSuccessWithSkipped_other": "{{name}} taşındı, ancak {{count}} dosya kilitli olduğu için atlandı",
+    "recovery": {
+      "moved": "Taşıma tamamlandı",
+      "sourceAndTarget": "Hem kaynak klasör hem de hedefteki kopya mevcut",
+      "sourceMissing": "Kaynak klasör eksik; hedefteki kopyadan geri yüklenebilir",
+      "targetMissing": "Taşıma hedefi eksik; devam etmeden önce verileri kontrol edin",
+      "linkTargetMissing": "Kaynak bağlantısı duruyor ama hedefteki kopya eksik; otomatik taşıma kullanılamıyor"
+    },
+    "apps": {
+      "wechat": "WeChat",
+      "qq": "QQ",
+      "wework": "WeCom",
+      "dingtalk": "DingTalk",
+      "feishu": "Feishu",
+      "wemeet": "Tencent Meeting",
+      "baidunetdisk": "Baidu Netdisk",
+      "netease_cloudmusic": "NetEase CloudMusic",
+      "qqmusic": "QQ Music",
+      "wps": "WPS Office",
+      "chrome": "Chrome",
+      "edge": "Edge",
+      "firefox": "Firefox",
+      "steam": "Steam",
+      "vscode": "VS Code"
+    }
+  },
+  "advanced": {
+    "title": "Gelişmiş Seçenekler",
+    "statusUnavailable": "Sistem durumu alınamıyor",
+    "changeFailed": "Ayar geçerli olmadı: {{error}}",
+    "defender": {
+      "title": "Windows Defender",
+      "desc": "Defender gerçek zamanlı korumasını denetler. Kurcalama Koruması veya cihaz ilkesi değişiklikleri engelleyebilir.",
+      "enabled": "Gerçek zamanlı koruma açık",
+      "disabled": "Gerçek zamanlı koruma kapalı",
+      "turnOn": "Açık tut (önerilir)",
+      "turnOff": "Defender'ı devre dışı bırak",
+      "risk": "⚠ Uyarı: Gerçek zamanlı korumayı kapatmak kötü amaçlı yazılım riskini artırır. Windows bunu daha sonra yeniden açabilir."
+    },
+    "update": {
+      "title": "Windows Update",
+      "desc": "Windows Update ilkesiyle otomatik güncellemeleri kapatır. El ile denetim kullanılabilir kalır.",
+      "enabled": "Devre dışı bırakma ilkesi ayarlanmamış",
+      "disabled": "Devre dışı bırakma ilkesi ayarlanmış",
+      "serviceDisabled": "Güncelleme hizmeti devre dışı (eski ayar)",
+      "turnOn": "Otomatik güncellemeyi açık tut (önerilir)",
+      "turnOff": "Otomatik güncellemeyi kapat",
+      "legacyServiceDisabled": "Bir veya daha fazla Windows Update hizmeti eski bir ayarla devre dışı bırakılmış. Otomatik güncellemeleri etkinleştirmeden önce bu hizmetlerin başlangıç ayarlarını geri yükleyin.",
+      "risk": "⚠ Uyarı: Windows Update'i kapatmak güvenlik yamalarının ve özellik güncellemelerinin gelmesini engeller. Sisteminiz bilinen saldırılara açık kalabilir. Güncellemeleri düzenli olarak elle denetleyin."
+    },
+    "folders": {
+      "title": "Kullanıcı Klasörleri",
+      "desc": "Sistem diskinde yer açmak için kullanıcı klasörlerini (Belgeler, Resimler, İndirilenler vb.) C: sürücüsünden başka bir sürücüye taşıyın. Değişiklik hemen geçerli olur.",
+      "risk": "⚠ Not: Değişikliğin tam olarak uygulanması için oturumu kapatıp açmanız veya Gezgin'i yeniden başlatmanız gerekebilir. Önce bu klasörleri kullanan uygulamaları kapatın.",
+      "move": "Taşı",
+      "undo": "Geri al",
+      "scanning": "Klasör boyutları hesaplanıyor...",
+      "calculating": "Hesaplanıyor...",
+      "movedTo": "{{name}} şuraya taşındı: {{drive}}:",
+      "restoredTo": "{{name}} şuraya geri yüklendi: {{drive}}:",
+      "noneOnC": "Tüm kullanıcı klasörleri zaten başka sürücülerde."
+    },
+    "virtualMemory": {
+      "title": "Sanal Bellek (Disk Belleği Dosyası)",
+      "desc": "C sürücüsündeki disk belleği dosyasının boyutunu ayarlar. Fiziksel RAM dolduğunda kullanılabilir belleği genişletir.",
+      "systemManaged": "Sistem yönetimli",
+      "systemManagedLabel": "Windows otomatik yönetsin (önerilir)",
+      "restartHint": "⚠ Not: Sanal bellek değişikliklerinin geçerli olması için sistemin yeniden başlatılması gerekir.",
+      "initial": "Başlangıç boyutu",
+      "maximum": "En büyük boyut",
+      "apply": "Uygula"
+    }
+  },
+  "about": {
+    "windowTitle": "Hakkında",
+    "website": "Resmi web sitesi: wc.dyblog.online",
+    "authorHome": "Yazarın web sitesi: dyblog.online",
+    "authorBilibili": "Yazarın Bilibili hesabı: Mr_Jacek",
+    "checkUpdates": "Güncellemeleri denetle",
+    "updateAvailable": "Yeni sürüm v{{version}} bulundu. Güncellemeyi indirmek için lütfen web sitesini ziyaret edin.",
+    "upToDate": "Güncelsiniz",
+    "updateFailed": "Güncellemeler denetlenemedi",
+    "copyright": "Telif hakkı © DaYe",
+    "license": "Lisans: CC BY-NC-SA 4.0"
+  }
+}
