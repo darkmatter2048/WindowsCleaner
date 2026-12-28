@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use super::clean::CleanResult;
 use crate::file_cleanup::{CleanupPlan, FileFilter};
@@ -14,10 +14,10 @@ struct Entry {
     detect_files: Vec<String>,       // files/folders that must exist
     file_keys: Vec<String>,          // "path|pattern|options"
     reg_keys: Vec<(String, String)>, // (key, value_name)
+    exclude_keys: Vec<String>,
 }
 
-/// Parse winapp2.ini into entries. Returns entries whose Detect conditions pass.
-fn parse_and_detect(ini_content: &str) -> Vec<Entry> {
+fn parse_entries(ini_content: &str) -> Vec<Entry> {
     let mut entries: Vec<Entry> = Vec::new();
     let mut current: Option<Entry> = None;
 
@@ -42,6 +42,7 @@ fn parse_and_detect(ini_content: &str) -> Vec<Entry> {
                 detect_files: Vec::new(),
                 file_keys: Vec::new(),
                 reg_keys: Vec::new(),
+                exclude_keys: Vec::new(),
             });
             continue;
         }
@@ -58,6 +59,8 @@ fn parse_and_detect(ini_content: &str) -> Vec<Entry> {
                     entry.detects.push(value.to_string());
                 } else if key.starts_with("FileKey") {
                     entry.file_keys.push(value.to_string());
+                } else if key.starts_with("ExcludeKey") {
+                    entry.exclude_keys.push(value.to_string());
                 } else if key.starts_with("RegKey") {
                     if let Some((k, v)) = value.split_once('|') {
                         entry.reg_keys.push((k.to_string(), v.to_string()));
@@ -74,9 +77,6 @@ fn parse_and_detect(ini_content: &str) -> Vec<Entry> {
     if let Some(entry) = current.take() {
         entries.push(entry);
     }
-
-    // Filter: keep only entries where detection passes
-    entries.retain(|e| detect(e));
 
     entries
 }
@@ -253,15 +253,59 @@ fn exec_reg_key(key: &str, value: &str) {
 
 const WINAPP2_INI: &str = include_str!("../resources/Winapp2.ini");
 
+// Winapp2 自带的 ExcludeKey 未覆盖以下用户设置。
+const PROTECTED_REGISTRY_KEYS: &[&str] = &[
+    // #80 保留与 Bags 配套的视图索引和资源管理器视图设置，避免桌面布局重置。
+    r"HKCU\Software\Microsoft\Windows\Shell\BagMRU",
+    r"HKCU\Software\Microsoft\Windows\ShellNoRoam\BagMRU",
+    r"HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\BagMRU",
+    r"HKCU\Software\Classes\Wow6432Node\Local Settings\Software\Microsoft\Windows\Shell\BagMRU",
+    r"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Streams",
+    r"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\StreamMRU",
+    // #93 FileExts 下各扩展名的 UserChoice 保存默认打开方式，同时保留 MIME 关联。
+    r"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts",
+    r"HKU\.DEFAULT\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts",
+    r"HKCU\Software\Classes\MIME\Database\Content Type",
+];
+
 /// Add detected file rules before the shared cleanup traversal starts.
 pub(crate) fn append_file_rules(plan: &mut CleanupPlan) -> Vec<(String, String)> {
+    append_rules(plan, parse_entries(WINAPP2_INI).into_iter().filter(detect))
+}
+
+fn append_rules(
+    plan: &mut CleanupPlan,
+    entries: impl IntoIterator<Item = Entry>,
+) -> Vec<(String, String)> {
     let mut registry_keys = Vec::new();
-    for entry in parse_and_detect(WINAPP2_INI) {
+    let mut protected: Vec<_> = PROTECTED_REGISTRY_KEYS
+        .iter()
+        .map(|key| PathBuf::from(key.to_ascii_lowercase()))
+        .collect();
+    for entry in entries {
+        for exclusion in &entry.exclude_keys {
+            if let Some(key) = exclusion.strip_prefix("REG|") {
+                protected.push(PathBuf::from(key.to_ascii_lowercase()));
+            } else if let Some(file) = exclusion.strip_prefix("FILE|") {
+                // #100 Windows Taskbar 规则用 FILE 排除存储快速访问固定项的文件。
+                if let Some((directory, name)) = file.split_once('|') {
+                    plan.exclude_file(Path::new(&expand_env(directory)), name);
+                }
+            }
+        }
         for key in &entry.file_keys {
             add_file_key(key, plan);
         }
         registry_keys.extend(entry.reg_keys);
     }
+    // #80 汇总所有规则后再过滤。递归删除 Bags 会连带删除排除的 Bags\1\Desktop，
+    // 因此也要拦截父键的整树删除，但允许清理父键上无关的单个值。
+    registry_keys.retain(|(key, value)| {
+        let key = PathBuf::from(key.to_ascii_lowercase());
+        !protected.iter().any(|excluded| {
+            key.starts_with(excluded) || (value.is_empty() && excluded.starts_with(&key))
+        })
+    });
     registry_keys
 }
 

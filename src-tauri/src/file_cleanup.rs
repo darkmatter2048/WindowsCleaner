@@ -1,4 +1,4 @@
-use std::collections::VecDeque;
+use std::collections::{HashSet, VecDeque};
 use std::fs;
 use std::os::windows::ffi::{OsStrExt, OsStringExt};
 use std::os::windows::fs::MetadataExt;
@@ -112,9 +112,26 @@ impl Rule {
 #[derive(Default)]
 pub(crate) struct CleanupPlan {
     rules: Vec<Rule>,
+    excluded_files: HashSet<PathBuf>,
 }
 
 impl CleanupPlan {
+    pub(crate) fn exclude_file(&mut self, directory: &Path, name: &str) {
+        // #100 与清理规则使用相同的路径格式。只规范化父目录，避免依赖快速访问文件能否打开。
+        if !directory.is_absolute() {
+            return;
+        }
+        if let Ok(root) = fs::canonicalize(directory) {
+            self.excluded_files.insert(path_key(&root.join(name)));
+        }
+    }
+
+    fn should_remove_directory(&self, dir: &Path) -> bool {
+        // 保留排除文件的父目录，避免把预期的非空目录误报为清理失败。
+        self.rules.iter().any(|rule| rule.removes_directory(dir))
+            && !self.excluded_files.iter().any(|file| file.starts_with(dir))
+    }
+
     pub(crate) fn add_folder(&mut self, root: &Path) {
         self.add_rule(root, FileFilter::Pattern("*".into()), true, true, false);
     }
@@ -201,7 +218,7 @@ impl CleanupPlan {
                             Job::Directory(dir) => {
                                 self.scan_directory(&dir, queue, visit, &mut partial);
                                 let key = path_key(&dir);
-                                if self.rules.iter().any(|rule| rule.removes_directory(&key)) {
+                                if self.should_remove_directory(&key) {
                                     directories.push(dir);
                                 }
                             }
@@ -292,7 +309,10 @@ impl CleanupPlan {
                 }
             } else {
                 visit(&path);
-                if active_rules.iter().any(|rule| rule.matches(&key)) {
+                // #100 多个清理项可能同时匹配同一文件，合并规则后仍须优先保留排除项。
+                if active_rules.iter().any(|rule| rule.matches(&key))
+                    && !self.excluded_files.contains(&key)
+                {
                     batch.push(Job::File(path, metadata.len()));
                 }
             }
